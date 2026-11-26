@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>나만의 아티스트 시안</title>
+<style>
+:root{
+  --bg:#eef0f2; --page:#ffffff; --ink:#15181c; --sub:#6b7480; --line:#e6e9ed; --soft:#f4f6f8;
+  --green:#00b140; --green-ink:#00892f; --danger:#e5484d; --shadow:0 10px 40px rgba(20,30,40,.18);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0c0d0f; --page:#16181b; --ink:#f1f3f5; --sub:#9aa3ad; --line:#272b30; --soft:#1e2125; --green:#1ed760; --green-ink:#4be585; --shadow:0 10px 40px rgba(0,0,0,.6)}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+a{color:inherit;text-decoration:none}
+[hidden]{display:none!important}
+.note{max-width:430px;margin:14px auto 10px;padding:0 16px;color:var(--sub);font-size:13px}
+.phone{max-width:430px;margin:0 auto 30px;background:var(--page);min-height:100vh;position:relative;padding-bottom:76px}
+@media (min-width:520px){.phone{border-radius:28px;box-shadow:var(--shadow);overflow:hidden;min-height:820px}}
+.top{position:sticky;top:0;z-index:20;background:var(--page);display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid var(--line)}
+.top b{font-size:17px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;background:var(--page)}
+body.edit .pill.main{background:var(--green);border-color:var(--green);color:#fff}
+.me{display:flex;gap:14px;align-items:center;padding:18px 16px 6px}
+.ava{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#9be7b4,#00b140);display:grid;place-items:center;color:#fff;font-weight:800;font-size:22px;flex:0 0 auto}
+.me h1{margin:0;font-size:19px}
+.me p{margin:2px 0 0;color:var(--sub);font-size:13px}
+.stats{display:flex;gap:18px;padding:8px 16px 14px;font-size:13px;color:var(--sub)}
+.stats b{color:var(--ink);font-size:15px;margin-right:3px}
+.tabs{display:flex;border-bottom:1px solid var(--line);padding:0 8px}
+.tabs span{padding:10px 12px;font-size:14px;color:var(--sub);font-weight:600}
+.tabs span.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--green)}
+
+/* 나만의 아티스트 */
+.hero{position:relative;margin:14px 16px 0;border-radius:18px;overflow:hidden;color:#fff;min-height:190px;display:flex;align-items:flex-end;background:linear-gradient(135deg,#f6a6c1 0%,#c9a4f2 45%,#8fd3f4 100%);background-size:cover;background-position:center}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.62))}
+.hero .in{position:relative;z-index:1;padding:16px;width:100%}
+.badge{display:inline-block;background:rgba(255,255,255,.22);backdrop-filter:blur(6px);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;margin-bottom:6px}
+.hero h2{margin:0;font-size:28px;letter-spacing:.3px;line-height:1.15}
+.hero h2 small{font-size:15px;font-weight:600;opacity:.9;margin-left:6px}
+.hero p{margin:4px 0 0;font-size:13px;opacity:.92}
+.hero .chg{position:absolute;z-index:2;top:10px;right:10px;background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700}
+.sec{padding:20px 16px 0}
+.sec.off{opacity:.42}
+.sh{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.sh h3{margin:0;font-size:17px;flex:1}
+.sh .src{font-size:11px;color:var(--sub);border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-weight:600}
+.sh .ctl{display:flex;gap:4px}
+.ib{width:30px;height:30px;border-radius:8px;background:var(--soft);font-size:14px;display:grid;place-items:center}
+.ib:disabled{opacity:.3}
+.add{color:var(--green-ink);font-weight:700;font-size:14px;padding:4px 2px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fact{background:var(--soft);border-radius:12px;padding:10px 12px}
+.fact span{display:block;font-size:12px;color:var(--sub)}
+.fact b{font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{background:var(--soft);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+.albums{display:flex;gap:12px;overflow-x:auto;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none}
+.albums::-webkit-scrollbar{display:none}
+.alb{flex:0 0 136px}
+.cov{width:136px;height:136px;border-radius:12px;display:flex;align-items:flex-end;padding:10px;color:#fff;font-weight:800;font-size:15px;line-height:1.15;position:relative;background-size:cover;background-position:center;overflow:hidden}
+.cov .fav{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.35);color:#fff;font-size:15px;display:grid;place-items:center}
+.cov .fav.on{background:var(--green)}
+.cov .pic{position:absolute;top:6px;left:6px;background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:3px 8px;font-size:11px;font-weight:700}
+.alb .t{margin-top:7px;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.alb .d{font-size:12px;color:var(--sub)}
+.alb .tt{margin-top:3px;font-size:12px;line-height:1.35}
+.alb .tt i{font-style:normal;color:var(--green-ink);font-weight:700;border:1px solid currentColor;border-radius:3px;padding:0 3px;margin-right:4px;font-size:10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tile{position:relative;border-radius:10px;overflow:hidden;background:var(--soft) center/cover no-repeat;aspect-ratio:1/1;min-width:0}
+.tile.l{aspect-ratio:16/9}
+.tile .cap{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 6px;font-size:12px;font-weight:700;color:#fff;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.7));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .play{position:absolute;inset:0;margin:auto;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;font-size:15px;pointer-events:none}
+.tile .ph{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.92);font-size:12px;font-weight:700;text-align:center;padding:6px}
+.tile .tc{position:absolute;top:5px;left:5px;right:5px;display:none;justify-content:space-between;gap:4px}
+body.edit .tile .tc{display:flex}
+.tile .tc button{background:rgba(0,0,0,.62);color:#fff;border-radius:8px;min-width:30px;height:30px;padding:0 7px;font-size:13px;font-weight:800;white-space:nowrap}
+.tile .hd{touch-action:none;cursor:grab}
+body.edit .tile{box-shadow:0 0 0 1px var(--line);cursor:grab;user-select:none;-webkit-user-select:none}
+body.edit .tile.drag{outline:3px solid var(--green);opacity:.9;z-index:5;cursor:grabbing;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.links{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.lk{min-width:0;display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:12px;padding:10px 12px}
+.lk .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px;flex:0 0 auto}
+.lk .tx{flex:1;min-width:0}
+.lk .tx b{display:block;font-size:14px}
+.lk .tx span{display:block;font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.memo{background:var(--soft);border-radius:12px;padding:12px;white-space:pre-wrap;font-size:14px;min-height:46px}
+textarea.memo{width:100%;border:1px solid var(--line);color:inherit;font:inherit;resize:vertical;min-height:90px}
+.reset{margin:26px 16px 0;color:var(--sub);font-size:13px;text-decoration:underline}
+.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:430px;background:var(--page);border-top:1px solid var(--line);display:flex;padding:8px 0 calc(8px + env(safe-area-inset-bottom));z-index:20}
+@media (min-width:520px){.tabbar{position:sticky;transform:none;left:auto;margin-top:26px}}
+.tabbar span{flex:1;text-align:center;font-size:11px;color:var(--sub);font-weight:600}
+.tabbar span::before{content:"";display:block;width:22px;height:22px;border-radius:7px;background:var(--line);margin:0 auto 3px}
+.tabbar span.on{color:var(--green-ink)}
+.tabbar span.on::before{background:var(--green)}
+/* 입력 시트 · 사진 크게 보기 · 알림 */
+.dim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--page);width:100%;max-width:430px;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.sheet h4{margin:0 0 12px;font-size:17px}
+.sheet label{display:block;font-size:12px;color:var(--sub);margin:10px 0 4px}
+.sheet input{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;background:var(--soft);color:inherit}
+.sheet .row{display:flex;gap:8px;margin-top:16px}
+.sheet .row button{flex:1;border-radius:12px;padding:12px;font-weight:700;background:var(--soft)}
+.sheet .row .ok{background:var(--green);color:#fff}
+.sheet .row .del{color:var(--danger);flex:0 0 auto;padding:12px 16px}
+.view{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:50;display:grid;place-items:center;padding:16px}
+.view img{max-width:100%;max-height:100%;border-radius:8px}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;z-index:60;max-width:86vw;text-align:center}
+</style>
+</head>
+<body>
+<p class="note">시안 · 프로필 안의 "나만의 아티스트". 오른쪽 위 <b>편집</b>을 누르면 영상·사진을 끌어 그 묶음 안에서 자리를(폰에서는 ⠿ 를 잡고), 소·중·대로 크기를 바꾸고 사진·영상·링크를 넣을 수 있습니다. 바꾼 내용은 이 브라우저에 저장됩니다.</p>
+<div class="phone">
+  <div class="top"><b>프로필</b><button class="pill main" id="editBtn">편집</button></div>
+  <div class="me"><div class="ava">향</div><div><h1>향기수집가</h1><p>리센느와 함께 걷는 중 · 예시 프로필</p></div></div>
+  <div class="stats"><span><b>128</b>좋아요</span><span><b>7</b>플레이리스트</span><span><b>12</b>팬 맺기</span></div>
+  <div class="tabs"><span class="on">나만의 아티스트</span><span>플레이리스트</span><span>좋아요</span></div>
+  <div id="app"></div>
+  <button class="reset" id="reset">처음 상태로 되돌리기</button>
+  <div class="tabbar"><span>홈</span><span>탐색</span><span>검색</span><span class="on">프로필</span></div>
+</div>
+<input type="file" id="file" accept="image/*" hidden>
+<script>
+/* ── 아티스트 기본 정보: 실제 서비스라면 멜론 아티스트 API 에서 내려올 부분 ── */
+const ARTIST={
+  name:'리센느', en:'RESCENE', debut:'2024.03.26', debutWork:'싱글 1집 Re:Scene', label:'더뮤즈엔터테인먼트',
+  concept:'향기로 장면을 떠올리게 하는 그룹 (re + scene + scent)',
+  members:['원이','리브','미나미','메이','제나'],
+  albums:[
+    {id:'pulse',t:'PULSE',type:'미니 4집',d:'2026.11.03',title:['With'],tracks:'With · Finest Thing · 백화요란 · MEME · Dragon',g:'linear-gradient(135deg,#ff8fa3,#7a5cff)'},
+    {id:'prettygirl',t:'Pretty Girl',type:'디지털 싱글 · 리메이크',d:'2026.07.08',title:['Pretty Girl'],tracks:'첫 음악방송 1위 (2026.07.14)',g:'linear-gradient(135deg,#ffb86b,#ff5e8a)'},
+    {id:'runaway',t:'Runaway',type:'디지털 싱글',d:'2026.04.08',title:['Runaway'],tracks:'',g:'linear-gradient(135deg,#5ee7df,#4a6cf7)'},
+    {id:'lipbomb',t:'lip bomb',type:'미니 3집',d:'2025.11.25',title:['Heart Drop','Bloom'],tracks:'Heart Drop · Bloom · Love Echo · Hello XO · MVP',g:'linear-gradient(135deg,#f857a6,#ff5858)'},
+    {id:'dearest',t:'Dearest',type:'싱글 2집',d:'2025.07.02',title:['Deja Vu'],tracks:'Deja Vu · Mood',g:'linear-gradient(135deg,#a1c4fd,#c2e9fb)'},
+    {id:'glowup',t:'Glow Up',type:'미니 2집',d:'2025.02.05',title:['Glow Up'],tracks:'Glow Up · CRASH · Going on · In My Lotion · Cotton Candy',g:'linear-gradient(135deg,#fddb92,#9be7d8)'},
+    {id:'scenedrome',t:'SCENEDROME',type:'미니 1집',d:'2024.08.27',title:['LOVE ATTACK','Pinball'],tracks:'더블 타이틀',g:'linear-gradient(135deg,#f093fb,#f5576c)'},
+    {id:'rescene',t:'Re:Scene',type:'싱글 1집 · 데뷔',d:'2024.03.26',title:['UhUh'],tracks:'YoYo · UhUh',g:'linear-gradient(135deg,#84fab0,#8fd3f4)'}
+  ]
+};
+const DEFAULT={
+  v:1,
+  sections:[{id:'about',on:true},{id:'albums',on:true},{id:'videos',on:true},{id:'photos',on:true},{id:'links',on:true},{id:'memo',on:true}],
+  hero:null, fav:'pulse', covers:{},
+  videos:[
+    {id:'v1',yt:'pey3E47eSc8',cap:'With',size:'l'},
+    {id:'v2',yt:'rsZwrTNklos',cap:'Runaway',size:'s'},
+    {id:'v3',yt:'9XttLI0oH0I',cap:'LOVE ATTACK',size:'s'},
+    {id:'v4',yt:'h0xUtrb_JBc',cap:'Glow Up',size:'s'},
+    {id:'v5',yt:'ByX8EZq8500',cap:'Heart Drop',size:'m'},
+    {id:'v6',yt:'MC6-82GRK5I',cap:'Bloom',size:'s'},
+    {id:'v7',yt:'zpSejlkSXLA',cap:'UhUh',size:'s'}
+  ],
+  photos:[
+    {id:'p1',g:'linear-gradient(135deg,#f6a6c1,#c9a4f2)',cap:'예시 1',size:'m'},
+    {id:'p2',g:'linear-gradient(135deg,#8fd3f4,#84fab0)',cap:'예시 2',size:'s'},
+    {id:'p3',g:'linear-gradient(135deg,#fddb92,#ff9a9e)',cap:'예시 3',size:'s'},
+    {id:'p4',g:'linear-gradient(135deg,#a18cd1,#fbc2eb)',cap:'예시 4',size:'s'},
+    {id:'p5',g:'linear-gradient(135deg,#5ee7df,#b490ca)',cap:'예시 5',size:'s'},
+    {id:'p6',g:'linear-gradient(135deg,#ffb86b,#f857a6)',cap:'예시 6',size:'s'}
+  ],
+  links:[
+    {id:'l1',label:'Instagram',url:'https://www.instagram.com/rescene_official/'},
+    {id:'l2',label:'YouTube',url:'https://www.youtube.com/channel/UCtKtCiaWRz-d3EZn2xd1mdA'},
+    {id:'l3',label:'X',url:'https://x.com/RESCENEofficial'},
+    {id:'l4',label:'TikTok',url:'https://www.tiktok.com/@rescene_official'},
+    {id:'l5',label:'멜론 아티스트 채널',url:'https://www.melon.com/artist/timeline.htm?artistId=3709231'}
+  ],
+  memo:'입덕 계기: LOVE ATTACK 무대 영상.\n최애 수록곡은 아직 고르는 중.'
+};
+const SEC={about:['데뷔 · 소개','멜론 데이터'],albums:['음반 · 타이틀곡','멜론 데이터'],videos:['영상',''],photos:['사진',''],links:['공식 계정 · 링크',''],memo:['내 메모','']};
+const KEY='myartist.rescene';
+const $=s=>document.querySelector(s);
+function h(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+let S, edit=false;
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.v===1)return v}catch(e){}return JSON.parse(JSON.stringify(DEFAULT))}
+/* 저장. 브라우저가 저장 자체를 막아 둔 화면(파일 미리보기 등)에서는 MEM 모드로 바꿔,
+   편집은 그대로 되게 하고 안내는 한 번만 띄운다. "가득 참" 안내는 정말로 가득 찼을 때만 띄운다. */
+let MEM=false;
+function save(){
+  if(MEM)return true;
+  try{localStorage.setItem(KEY,JSON.stringify(S));gc();return true}
+  catch(e){
+    if(e&&(e.name==='QuotaExceededError'||e.code===22)){toast('저장 공간이 가득 찼습니다. 사진 몇 장을 지운 뒤 다시 시도해 주세요.');return false}
+    MEM=true;toast('이 화면에서는 저장이 꺼져 있습니다. 편집은 되지만 새로고침하면 처음 상태로 돌아갑니다.');return true;
+  }
+}
+
+/* ── 사진 보관함 ──
+   사진 파일은 용량이 큰 IndexedDB 에 두고, 편집 상태(localStorage, 약 5MB 한도)에는 'img:아이디' 표식만 남긴다.
+   IndexedDB 를 쓸 수 없는 환경(일부 사생활 보호 모드)에서는 예전처럼 상태 안에 사진을 직접 넣는다. */
+let DB=null;const IMG=new Map();
+function openDB(){return new Promise(res=>{try{const rq=indexedDB.open('myartist',1);rq.onupgradeneeded=()=>rq.result.createObjectStore('img');rq.onsuccess=()=>res(rq.result);rq.onerror=rq.onblocked=()=>res(null)}catch(e){res(null)}})}
+function idbAll(){return new Promise(res=>{const out=[];try{const c=DB.transaction('img').objectStore('img').openCursor();c.onsuccess=()=>{const cur=c.result;if(cur){out.push([cur.key,cur.value]);cur.continue()}else res(out)};c.onerror=()=>res(out)}catch(e){res(out)}})}
+function putImg(blob){return new Promise(res=>{try{const id=uid('i'),tx=DB.transaction('img','readwrite');tx.objectStore('img').put(blob,id);tx.oncomplete=()=>{IMG.set(id,URL.createObjectURL(blob));res('img:'+id)};tx.onerror=tx.onabort=()=>res(null)}catch(e){res(null)}})}
+const src=r=>r&&r.startsWith('img:')?(IMG.get(r.slice(4))||''):(r||'');
+function refs(){return [S.hero,...Object.values(S.covers),...S.photos.map(p=>p.src)].filter(Boolean)}
+/* 더는 쓰이지 않는 사진(지웠거나 다른 사진으로 바꾼 것)을 보관함에서 치운다 */
+function gc(){
+  if(!DB||!IMG.size)return;
+  const used=new Set(refs().filter(r=>r.startsWith('img:')).map(r=>r.slice(4)));
+  const dead=[...IMG.keys()].filter(id=>!used.has(id));if(!dead.length)return;
+  try{const st=DB.transaction('img','readwrite').objectStore('img');dead.forEach(id=>{st.delete(id);URL.revokeObjectURL(IMG.get(id));IMG.delete(id)})}catch(e){}
+}
+/* 예전 방식으로 상태 안에 들어 있던 사진을 보관함으로 옮긴다 */
+async function migrate(){
+  const mv=async d=>{if(!d||!d.startsWith('data:'))return d;try{return await putImg(await (await fetch(d)).blob())||d}catch(e){return d}};
+  const before=JSON.stringify(S);
+  S.hero=await mv(S.hero);
+  for(const k of Object.keys(S.covers))S.covers[k]=await mv(S.covers[k]);
+  for(const p of S.photos)if(p.src)p.src=await mv(p.src);
+  if(JSON.stringify(S)!==before)save();
+}
+function toast(m){let e=$('#toast');if(!e){e=h('div');e.id='toast';document.body.append(e)}e.textContent=m;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)}
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+
+/* 사진 고르기: 저장 공간을 아끼려고 긴 변 900px 로 줄여서 보관 */
+function pickImage(cb){
+  const f=$('#file');f.value='';
+  f.onchange=()=>{const file=f.files[0];if(!file)return;const rd=new FileReader();
+    rd.onload=()=>{const img=new Image();img.onload=()=>{const k=Math.min(1,900/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      if(!DB){cb(c.toDataURL('image/jpeg',.82));return}
+      c.toBlob(b=>{if(!b){toast('이 파일은 사진으로 열 수 없습니다.');return}putImg(b).then(ref=>{if(ref)cb(ref);else toast('사진을 저장하지 못했습니다. 기기의 남은 저장 공간을 확인해 주세요.')})},'image/jpeg',.82)};img.onerror=()=>toast('이 파일은 사진으로 열 수 없습니다.');img.src=rd.result};
+    rd.readAsDataURL(file)};
+  f.click();
+}
+function sheet(title,fields,onOk,onDel){
+  const dim=h('div','dim'),sh=h('div','sheet');sh.append(h('h4','',title));
+  const ins=fields.map(f=>{sh.append(h('label','',f.label));const i=h('input');i.value=f.value||'';i.placeholder=f.ph||'';sh.append(i);return i});
+  const row=h('div','row'),no=h('button','','취소'),ok=h('button','ok','확인');
+  if(onDel){const d=h('button','del','삭제');d.onclick=()=>{dim.remove();onDel()};row.append(d)}
+  row.append(no,ok);sh.append(row);dim.append(sh);document.body.append(dim);
+  no.onclick=()=>dim.remove();dim.onclick=e=>{if(e.target===dim)dim.remove()};
+  ok.onclick=()=>{if(onOk(ins.map(i=>i.value.trim()))!==false)dim.remove()};
+  ins[0]&&ins[0].focus();
+}
+function ytId(u){const m=u.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(u)?u:null)}
+function linkStyle(u){
+  if(/instagram\.com/.test(u))return ['IG','linear-gradient(135deg,#f9ce34,#ee2a7b,#6228d7)'];
+  if(/youtube\.com|youtu\.be/.test(u))return ['YT','#ff0033'];
+  if(/(^|\/\/)(www\.)?(x|twitter)\.com/.test(u))return ['X','#111'];
+  if(/tiktok\.com/.test(u))return ['TT','#111'];
+  if(/melon\.com/.test(u))return ['M','#00b140'];
+  return ['↗','#6b7480'];
+}
+
+/* ── 그리기 ── */
+function render(){
+  if(endDrag)endDrag();
+  const app=$('#app');app.textContent='';
+  document.body.classList.toggle('edit',edit);$('#editBtn').textContent=edit?'완료':'편집';$('#reset').hidden=!edit;
+  const hero=h('div','hero');if(S.hero)hero.style.backgroundImage='url('+src(S.hero)+')';
+  const hin=h('div','in');hin.append(h('span','badge','나만의 아티스트'));
+  const h2=h('h2','',ARTIST.name);h2.append(h('small','',ARTIST.en));hin.append(h2,h('p','','데뷔 '+ARTIST.debut+' · '+ARTIST.label));hero.append(hin);
+  if(edit){const b=h('button','chg',S.hero?'대표 사진 바꾸기':'대표 사진 넣기');b.onclick=()=>pickImage(d=>{S.hero=d;if(save())render()});hero.append(b)}
+  app.append(hero);
+  S.sections.forEach((sc,i)=>{
+    if(!sc.on&&!edit)return;
+    const sec=h('section','sec'+(sc.on?'':' off')),sh=h('div','sh');
+    sh.append(h('h3','',SEC[sc.id][0]));
+    if(SEC[sc.id][1])sh.append(h('span','src',SEC[sc.id][1]));
+    if(edit){
+      const ctl=h('div','ctl');
+      const up=h('button','ib','↑'),dn=h('button','ib','↓'),ey=h('button','ib',sc.on?'숨김':'표시');ey.style.width='auto';ey.style.padding='0 8px';ey.style.fontSize='12px';
+      up.disabled=i===0;dn.disabled=i===S.sections.length-1;
+      up.setAttribute('aria-label','위로');dn.setAttribute('aria-label','아래로');
+      up.onclick=()=>{S.sections.splice(i-1,0,S.sections.splice(i,1)[0]);save();render()};
+      dn.onclick=()=>{S.sections.splice(i+1,0,S.sections.splice(i,1)[0]);save();render()};
+      ey.onclick=()=>{sc.on=!sc.on;save();render()};
+      ctl.append(up,dn,ey);sh.append(ctl);
+    }
+    sec.append(sh);BODY[sc.id](sec);app.append(sec);
+  });
+}
+const BODY={
+  about(sec){
+    const f=h('div','facts');
+    [['데뷔',ARTIST.debut],['데뷔작',ARTIST.debutWork],['소속',ARTIST.label],['활동','2024 ~ 현재']].forEach(x=>{const d=h('div','fact');d.append(h('span','',x[0]),h('b','',x[1]));f.append(d)});
+    const c=h('div','chips');ARTIST.members.forEach(m=>c.append(h('span','chip',m)));
+    const p=h('p','',ARTIST.concept);p.style.cssText='margin:10px 0 0;font-size:13px;color:var(--sub)';
+    sec.append(f,c,p);
+  },
+  albums(sec){
+    const row=h('div','albums');
+    const list=ARTIST.albums.slice().sort((a,b)=>(b.id===S.fav)-(a.id===S.fav));
+    list.forEach(a=>{
+      const el=h('div','alb'),cov=h('div','cov');
+      if(S.covers[a.id])cov.style.backgroundImage='url('+src(S.covers[a.id])+')';else{cov.style.background=a.g;cov.append(h('span','',a.t))}
+      const fv=h('button','fav'+(S.fav===a.id?' on':''),'♥');fv.setAttribute('aria-label','최애 음반으로 고정');
+      fv.onclick=()=>{S.fav=S.fav===a.id?null:a.id;save();render()};
+      if(edit||S.fav===a.id)cov.append(fv);
+      if(edit){const pb=h('button','pic',S.covers[a.id]?'표지 바꾸기':'표지 넣기');pb.onclick=()=>pickImage(d=>{S.covers[a.id]=d;if(save())render()});cov.append(pb)}
+      const tt=h('div','tt');const tag=h('i','','타이틀');tt.append(tag,a.title.join(', '));
+      el.append(cov,h('div','t',a.t),h('div','d',a.type+' · '+a.d),tt);
+      if(a.tracks){const tr=h('div','d',a.tracks);tr.style.marginTop='2px';el.append(tr)}
+      row.append(el);
+    });
+    sec.append(row);
+  },
+  videos(sec){grid(sec,'videos','+ 영상 추가',()=>sheet('영상 추가',[{label:'YouTube 주소',ph:'https://youtu.be/...'},{label:'제목',ph:'예: With 무대'}],v=>{const id=ytId(v[0]);if(!id){toast('YouTube 주소를 확인해 주세요.');return false}S.videos.push({id:uid('v'),yt:id,cap:v[1],size:'s'});save();render()}))},
+  photos(sec){grid(sec,'photos','+ 사진 추가',()=>pickImage(d=>{S.photos.push({id:uid('p'),src:d,cap:'',size:'s'});if(save())render();else S.photos.pop()}))},
+  links(sec){
+    const box=h('div','links');
+    S.links.forEach(l=>{
+      const st=linkStyle(l.url),a=h(edit?'button':'a','lk');
+      if(!edit){a.href=l.url;a.target='_blank';a.rel='noopener'}else{a.style.textAlign='left';a.style.width='100%';a.onclick=()=>linkSheet(l)}
+      const ic=h('span','ic',st[0]);ic.style.background=st[1];
+      const tx=h('span','tx');tx.append(h('b','',l.label),h('span','',l.url.replace(/^https?:\/\/(www\.)?/,'')));
+      a.append(ic,tx,h('span','',edit?'수정':'›'));box.append(a);
+    });
+    sec.append(box);
+    if(edit){const b=h('button','add','+ 링크 추가');b.style.marginTop='8px';b.onclick=()=>linkSheet(null);sec.append(b)}
+  },
+  memo(sec){
+    if(edit){const t=h('textarea','memo');t.value=S.memo;t.placeholder='입덕 계기, 최애곡, 다녀온 공연 등을 적어 보세요.';t.oninput=()=>{S.memo=t.value;save()};sec.append(t)}
+    else sec.append(h('div','memo',S.memo||'아직 메모가 없습니다.'));
+  }
+};
+function linkSheet(l){
+  sheet(l?'링크 수정':'링크 추가',[{label:'이름',value:l&&l.label,ph:'예: 팬카페'},{label:'주소',value:l&&l.url,ph:'https://'}],v=>{
+    if(!/^https?:\/\//.test(v[1])){toast('주소는 https:// 로 시작해야 합니다.');return false}
+    if(l){l.label=v[0]||l.label;l.url=v[1]}else S.links.push({id:uid('l'),label:v[0]||'링크',url:v[1]});
+    save();render();
+  },l?()=>{S.links=S.links.filter(x=>x!==l);save();render()}:null);
+}
+const NEXT={s:'m',m:'l',l:'s'},SZ={s:'소',m:'중',l:'대'},SPAN={s:[1,1],m:[2,2],l:[3,1]},GAP=6;
+
+/* ── 배치 계산 ──
+   순서대로 왼쪽→오른쪽, 위→아래로 채운다(지나간 칸으로는 되돌아가지 않는다).
+   화면의 칸 위치는 전부 이 계산 결과로 정한다. */
+function place(list){
+  const occ=[],pos=new Map();let r=0,c=0;
+  const free=(r,c,w,h)=>{for(let i=r;i<r+h;i++)for(let j=c;j<c+w;j++)if(occ[i]&&occ[i][j])return false;return true};
+  for(const it of list){
+    const [w,h]=SPAN[it.size];
+    for(;;){if(c+w>3){r++;c=0;continue}if(free(r,c,w,h))break;c++}
+    for(let i=r;i<r+h;i++){occ[i]=occ[i]||[];for(let j=c;j<c+w;j++)occ[i][j]=it}
+    pos.set(it,{r,c,w,h});
+  }
+  return {pos,occ};
+}
+/* 칸 위치를 묶음 왼쪽 위 기준 픽셀 좌표로 바꾼다. '대' 타일이 있는 줄만 높이가 다르다(16:9). */
+function pixels(list,W){
+  const {pos,occ}=place(list),cell=(W-2*GAP)/3,tops=[];let y=0;
+  for(let i=0;i<occ.length;i++){tops[i]=y;const a=(occ[i]||[]).find(Boolean);y+=(a&&a.size==='l'?W*9/16:cell)+GAP}
+  const xy=new Map();list.forEach(it=>{const p=pos.get(it);xy.set(it,[p.c*(cell+GAP),tops[p.r]])});
+  return xy;
+}
+/* 계산한 칸 위치를 타일에 입힌다. animate 가 켜져 있으면 자리가 바뀌는 타일이 미끄러지듯 옮겨 간다. */
+function layout(g,list,skip,animate){
+  const kids=[...g.children],first=new Map();
+  if(animate)kids.forEach(el=>{if(el!==skip){first.set(el,el.getBoundingClientRect());el.getAnimations().forEach(a=>a.cancel())}});
+  const {pos}=place(list),els=new Map(kids.map(el=>[el.dataset.id,el]));
+  list.forEach(it=>{const el=els.get(it.id),p=pos.get(it);if(!el)return;el.style.gridColumn=(p.c+1)+' / span '+p.w;el.style.gridRow=(p.r+1)+' / span '+p.h});
+  if(animate)first.forEach((a,el)=>{const b=el.getBoundingClientRect(),dx=a.left-b.left,dy=a.top-b.top;
+    if(Math.abs(dx)>.5||Math.abs(dy)>.5)el.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],{duration:180,easing:'cubic-bezier(.2,.8,.2,1)'})});
+}
+/* 끌어 옮기기 규칙 (놓는 순간에 한 번 계산)
+   후보: 끌던 타일을 어느 자리에든 끼워 넣은 배치와, 다른 타일 하나와 맞바꾼 배치 전부. */
+function bestOrder(base,it,held,W){
+  const cell=(W-2*GAP)/3,rest=base.filter(o=>o!==it),at=base.indexOf(it);
+  const b0=pixels(base,W),p0=place(base).pos;
+  const size=o=>{const p=p0.get(o);return [p.w*cell+(p.w-1)*GAP,o.size==='l'?W*9/16:p.h*cell+(p.h-1)*GAP]};
+  /* 놓은 타일의 가운데가 다른 타일보다 "읽는 순서로 뒤"인지: 같은 높이대면 좌우로, 아니면 위아래로 따진다.
+     놓인 좌표만으로는 구별되지 않는 경우(예: 맨 아래로 끌었는데 빈칸이 메워지면서 좌표가 그대로인 경우)에
+     사용자가 어느 타일 뒤에 두려 했는지를 이것으로 가린다. */
+  const me=size(it),P=[held[0]+me[0]/2,held[1]+me[1]/2],after=new Map();
+  for(const o of rest){const xy=b0.get(o),sz=size(o),C=[xy[0]+sz[0]/2,xy[1]+sz[1]/2];after.set(o,Math.abs(P[1]-C[1])>sz[1]/2?P[1]>C[1]:P[0]>C[0])}
+  const score=c=>{const xy=pixels(c,W),p=xy.get(it),k=c.indexOf(it);let move=0,off=0;
+    c.forEach((o,i)=>{if(o===it)return;const u=b0.get(o),v=xy.get(o);move+=Math.abs(u[0]-v[0])+Math.abs(u[1]-v[1]);if((i<k)!==after.get(o))off++});
+    return {c,d:Math.hypot(p[0]-held[0],p[1]-held[1]),off,move}};
+  const all=[];
+  for(let i=0;i<=rest.length;i++)all.push(score([...rest.slice(0,i),it,...rest.slice(i)]));
+  for(let j=0;j<base.length;j++)if(j!==at){const c=base.slice();c[at]=base[j];c[j]=it;all.push(score(c))}
+  /* ① 놓은 위치에 가장 가깝게 ② 같으면 놓은 곳의 앞뒤 관계에 맞게 ③ 그래도 같으면 나머지가 가장 덜 움직이게 */
+  const m=Math.min(...all.map(x=>x.d));
+  return all.filter(x=>x.d<=m+2).sort((x,y)=>x.off-y.off||x.move-y.move)[0].c;
+}
+let endDrag=null;
+function grid(sec,key,addLabel,onAdd){
+  const g=h('div','grid');
+  S[key].forEach(it=>{
+    const t=h('div','tile '+it.size);t.dataset.id=it.id;
+    if(it.yt)t.style.backgroundImage='url(https://i.ytimg.com/vi/'+it.yt+'/hqdefault.jpg)';
+    else if(it.src)t.style.backgroundImage='url('+src(it.src)+')';
+    else{t.style.background=it.g;t.append(h('div','ph',edit?'사진을 추가하고\n이 예시는 지워 보세요':''))}
+    if(it.yt)t.append(h('div','play','▶'));
+    if(it.cap)t.append(h('div','cap',it.cap));
+    const tc=h('div','tc'),hd=h('button','hd','⠿'),right=h('span');right.style.cssText='display:flex;gap:4px';
+    const sz=h('button','',SZ[it.size]),del=h('button','','✕');del.setAttribute('aria-label','삭제');hd.setAttribute('aria-label','끌어서 순서 바꾸기');sz.setAttribute('aria-label','크기 바꾸기');
+    sz.onclick=e=>{e.stopPropagation();it.size=NEXT[it.size];save();render()};
+    del.onclick=e=>{e.stopPropagation();S[key]=S[key].filter(x=>x!==it);save();render()};
+    right.append(sz,del);tc.append(hd,right);t.append(tc);
+    t.onclick=e=>{if(edit||e.target.closest('button'))return;if(it.yt)window.open('https://www.youtube.com/watch?v='+it.yt,'_blank','noopener');else if(it.src){const v=h('div','view'),im=h('img');im.src=src(it.src);v.append(im);v.onclick=()=>v.remove();document.body.append(v)}};
+    g.append(t);
+  });
+  layout(g,S[key]);
+  sec.append(g);
+  if(edit){const b=h('button','add',addLabel);b.style.marginTop='8px';b.onclick=onAdd;sec.append(b)}
+  /* 편집 모드: 타일을 잡고 끌면 손가락을 따라 움직이고, 이 묶음(영상끼리·사진끼리) 안에서만 자리가 바뀐다.
+     마우스는 타일 아무 곳이나, 터치는 화면 스크롤과 겹치지 않게 ⠿ 손잡이를 잡는다. */
+  g.addEventListener('pointerdown',e=>{
+    if(!edit||e.button)return;
+    const t=e.target.closest('.tile');if(!t)return;
+    const hd=e.target.closest('.hd');
+    if(!hd&&(e.pointerType!=='mouse'||e.target.closest('button')))return;
+    const it=S[key].find(x=>x.id===t.dataset.id);if(!it)return;
+    e.preventDefault();
+    /* 한 번에 하나만 끈다: 앞선 끌기가 끝나지 않은 채 남아 있으면 먼저 마무리한다 */
+    if(endDrag)endDrag();
+    /* 손을 묶음 밖(창 밖 포함)에서 떼어도 '뗐다'는 신호를 받도록 포인터를 이 타일에 붙잡아 둔다 */
+    try{t.setPointerCapture(e.pointerId)}catch(_){}
+    t.getAnimations().forEach(a=>a.cancel());
+    const r0=t.getBoundingClientRect(),ox=e.clientX-r0.left,oy=e.clientY-r0.top;
+    const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+    const base=S[key].slice(),rest=base.filter(o=>o!==it);
+    /* 기준은 끌기 시작했을 때의 묶음 크기. 미리보기로 묶음 높이가 달라져도 판단이 흔들리지 않게 한다. */
+    const H0=g.getBoundingClientRect().height;
+    t.classList.add('drag');
+    const follow=ev=>{
+      /* 타일은 묶음 테두리 안에서만 따라다닌다 */
+      t.style.transform='';
+      const b=t.getBoundingClientRect(),gr=g.getBoundingClientRect(),maxY=Math.max(gr.top,gr.top+H0-b.height);
+      const vx=cl(ev.clientX-ox,gr.left,Math.max(gr.left,gr.right-b.width)),vy=cl(ev.clientY-oy,gr.top,maxY);
+      t.style.transform='translate('+(vx-b.left)+'px,'+(vy-b.top)+'px)';
+      /* 묶음의 위·아래 테두리 밖으로 밀어붙였는지: 맨 앞 / 맨 끝으로 보내라는 뜻으로 받는다 */
+      const ry=ev.clientY-oy,edge=ry<gr.top-8?-1:ry>maxY+8?1:0;
+      return [vx-gr.left,vy-gr.top,gr.width,edge];
+    };
+    /* 지금 들고 있는 위치에 놓으면 될 배치. 항상 시작 배치(base)에서 계산하므로 끌고 온 길과 상관없다. */
+    const target=()=>!held?base:held[3]>0?[...rest,it]:held[3]<0?[it,...rest]:bestOrder(base,it,[held[0],held[1]],held[2]);
+    /* 끄는 동안의 미리보기: 손이 잠깐(0.12초) 머물면 "여기 놓으면 이렇게 된다"를 나머지 타일이 움직여 보여 준다.
+       빠르게 지나가는 동안에는 나머지를 건드리지 않아 화면이 출렁이지 않는다. */
+    let held=null,shown=base,timer=0,lastEv=null;
+    const preview=()=>{
+      const next=target();
+      if(next.every((o,i)=>o===shown[i]))return;
+      shown=next;layout(g,shown,t,true);
+      if(lastEv)follow(lastEv);
+    };
+    const mv=ev=>{
+      /* 버튼을 이미 뗐는데 신호를 놓친 경우: 여기서 끝낸다 */
+      if(ev.pointerType==='mouse'&&ev.buttons===0){up();return}
+      lastEv=ev;held=follow(ev);
+      clearTimeout(timer);timer=setTimeout(preview,120);
+    };
+    const up=()=>{
+      if(endDrag!==up)return;endDrag=null;clearTimeout(timer);
+      window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up);window.removeEventListener('blur',up);t.removeEventListener('lostpointercapture',up);
+      const a=t.getBoundingClientRect(),order=target();
+      t.style.transform='';
+      layout(g,order,t,true);
+      /* 놓으면 들고 있던 자리에서 제 칸으로 미끄러져 들어간다 */
+      const b=t.getBoundingClientRect();
+      t.animate([{transform:'translate('+(a.left-b.left)+'px,'+(a.top-b.top)+'px)'},{transform:'none'}],{duration:180,easing:'cubic-bezier(.2,.8,.2,1)'});
+      setTimeout(()=>t.classList.remove('drag'),190);
+      S[key].splice(0,S[key].length,...order);save();
+    };
+    endDrag=up;
+    window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);window.addEventListener('blur',up);t.addEventListener('lostpointercapture',up);
+  });
+}
+$('#editBtn').onclick=()=>{edit=!edit;render();if(!edit&&!MEM)toast('저장했습니다.')};
+$('#reset').onclick=()=>{if(confirm('편집한 내용과 넣은 사진이 모두 지워집니다. 처음 상태로 되돌릴까요?')){try{localStorage.removeItem(KEY)}catch(e){}S=MEM?JSON.parse(JSON.stringify(DEFAULT)):load();gc();render()}};
+(async()=>{
+  DB=await openDB();
+  if(DB)for(const [id,blob] of await idbAll())IMG.set(id,URL.createObjectURL(blob));
+  S=load();
+  if(DB)await migrate();
+  render();
+})();
+</script>
+</body>
+</html>
