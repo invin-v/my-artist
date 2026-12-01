@@ -145,7 +145,7 @@ private fun fakeBands(t: Float, out: FloatArray) {
 }
 
 /**
- * mp3 를 재생하면서 Visualizer 로 주파수 분석(FFT) 결과를 받아 16개 대역 값으로 바꾼다.
+ * 샘플 음원을 재생하면서 Visualizer 로 주파수 분석(FFT) 결과를 받아 16개 대역 값으로 바꾼다.
  * 결과는 [target] 에 0~1 로 들어가고, 화면 쪽에서 매 프레임 부드럽게 따라간다.
  */
 private class TrackAnalyzer(context: android.content.Context, private val target: FloatArray) {
