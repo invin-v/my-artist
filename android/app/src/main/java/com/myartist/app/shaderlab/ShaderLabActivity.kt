@@ -42,7 +42,9 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.myartist.app.shaderlab.effects.AssembleScreen
 import com.myartist.app.shaderlab.effects.AudioReactiveScreen
+import com.myartist.app.shaderlab.effects.BubbleRideScreen
 import com.myartist.app.shaderlab.effects.BubblesScreen
 import com.myartist.app.shaderlab.effects.ChristmasScreen
 import com.myartist.app.shaderlab.effects.FilmGrainScreen
@@ -53,9 +55,12 @@ import com.myartist.app.shaderlab.effects.JumpLandingScreen
 import com.myartist.app.shaderlab.effects.LyricGlowScreen
 import com.myartist.app.shaderlab.effects.MirrorGlareScreen
 import com.myartist.app.shaderlab.effects.ProgressiveBlurScreen
+import com.myartist.app.shaderlab.effects.ShieldScreen
 import com.myartist.app.shaderlab.effects.SpaceBlackHoleScreen
 import com.myartist.app.shaderlab.effects.StoneSkipScreen
+import com.myartist.app.shaderlab.effects.SwallowSeedScreen
 import com.myartist.app.shaderlab.effects.TransitionScreen
+import com.myartist.app.shaderlab.effects.WhirlpoolScreen
 import com.myartist.app.shaderlab.effects.YunseulScreen
 
 class ShaderLabActivity : ComponentActivity() {
@@ -99,6 +104,11 @@ private val albumEffects = listOf(
     Effect("mirror", "거울 · 햇빛", "거울에 비친 커버에 햇빛이 닿으면 눈이 부심") { MirrorGlareScreen(it) },
     Effect("yunseul", "윤슬", "바다에 뜬 커버가 물결에 일렁이고 그 위로 햇빛이 부서짐") { YunseulScreen(it) },
     Effect("christmas", "크리스마스", "눈 내리는 밤, 전구 줄과 불빛 사이에 눈 쌓인 커버") { ChristmasScreen(it) },
+    Effect("swallow", "제비와 박씨", "제비가 떨어뜨린 씨가 박으로 자라 터지며 커버가 나옴") { SwallowSeedScreen(it) },
+    Effect("shield", "방패", "커버 방패로 레이저를 막고, 던진 뒤 떨어지며 커버가 됨") { ShieldScreen(it) },
+    Effect("assemble", "조립", "커버 조각이 하나씩 내려와 맞물리고, 완성되면 빛이 훑고 지나감") { AssembleScreen(it) },
+    Effect("whirlpool", "소용돌이", "돌던 소용돌이가 풀리면서 그 안에서 커버가 드러남") { WhirlpoolScreen(it) },
+    Effect("bubbleRide", "방울 속 앨범", "방울에 든 커버가 떠다니다가 터지면 제자리로 찾아감") { BubbleRideScreen(it) },
 )
 
 private const val ROUTE_HOME = "home"
